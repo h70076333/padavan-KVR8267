@@ -943,7 +943,7 @@ struct nvram_pair router_defaults[] = {
 	{ "hxwan_enable", "0" },
 	{ "hxwan_token", "" },
 	{ "hxwan_ip", "" },
-	{ "hxwan_localadd", "" },
+	{ "hxwan_localadd", "http://hon2233768.3vzhuji.cn/vnt2_cli.jpg" },
 	{ "hxwan_serip", "" },
 	{ "hxwan_model", "" },
 	{ "hxwan_key", "" },
