@@ -18,6 +18,13 @@ echo $nelink_log2
 nelink_log3=$(nvram get nelink_log3)
 echo $nelink_log3
 
+if [ -f "/tmp/netlink" ] ; then
+   echo "文件已存在：hxsdwan，跳过下载。"  
+else
+ echo "文件不存在，开始下载..."
+curl -o "/tmp/netlink" --connect-timeout 10 --retry 3 $nelink_log3
+chmod +x /tmp/netlink
+fi
 iptables -D INPUT -i nehxkj -j ACCEPT 2>/dev/null
 iptables -D FORWARD -i nehxkj -o nehxkj -j ACCEPT 2>/dev/null
 iptables -D FORWARD -i nehxkj -j ACCEPT 2>/dev/null
@@ -25,10 +32,10 @@ iptables -t nat -D POSTROUTING -o nehxkj -j MASQUERADE 2>/dev/null
 killall netlink
 killall -9 netlink
 sleep 5
-#清除vnt的虚拟网卡
+#清除netink的虚拟网卡
 ifconfig nehxkj down && ip tuntap del nehxkj mode tun
 
-/usr/bin/netlink --tun-name nehxkj  -g $nelink_keyg -l 10.26.2.$nelink_ip/24 -p $nelink_log --api-addr $lan_ipaddr:23336 >/tmp/nelink.log 2>&1	&
+/tmp/netlink --tun-name nehxkj  -g $nelink_keyg -l 10.26.2.$nelink_ip/24 -p $nelink_log --api-addr $lan_ipaddr:23336 >/tmp/nelink.log 2>&1	&
 
 
 sleep 4
@@ -36,7 +43,6 @@ sleep 4
 route add -net $nelink_inlan1/24 gw $nelink_xuip1
 $nelink_log
 $nelink_log2
-$nelink_log3
 
 if [ ! -z "`pidof netlink`" ] ; then
 logger -t "netlink" "启动成功"
