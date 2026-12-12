@@ -63,7 +63,7 @@ killall hx-cli
 killall -9 hx-cli
 sleep 5
 #清除vnt的虚拟网卡
-ifconfig vnt-tun down && ip tuntap del vnt-tun mode tun
+ifconfig vnt-tun down && ip tuntap del hxsdwan mode tun
 
 	[ "$hxcli_enable" = "0" ] && exit 1
 	logger -t "【HX客户端】" "正在启动hx-cli"
