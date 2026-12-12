@@ -53,6 +53,18 @@ fi
 
 start_hxcli() {
 
+/usr/bin/hx-cli --stop
+#关闭vnt的防火墙
+iptables -D INPUT -i hxsdwan -j ACCEPT 2>/dev/null
+iptables -D FORWARD -i hxsdwan -o hxsdwan -j ACCEPT 2>/dev/null
+iptables -D FORWARD -i hxsdwan -j ACCEPT 2>/dev/null
+iptables -t nat -D POSTROUTING -o hxsdwan -j MASQUERADE 2>/dev/null
+killall hx-cli
+killall -9 hx-cli
+sleep 5
+#清除vnt的虚拟网卡
+ifconfig vnt-tun down && ip tuntap del vnt-tun mode tun
+
 	[ "$hxcli_enable" = "0" ] && exit 1
 	logger -t "【HX客户端】" "正在启动hx-cli"
 CMD="/usr/bin/hx-cli -k $hxcli_token $hxcli_serverw -d $hxcli_desname --nic hxsdwan"
