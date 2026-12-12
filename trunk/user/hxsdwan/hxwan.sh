@@ -8,14 +8,6 @@ hxwan_localadd=$(nvram get hxwan_localadd)
 hxwan_serverw=$(nvram get hxwan_serverw)
 lan_ipaddr=$(nvram get lan_ipaddr) 
 
-if [ -f "/tmp/hxsdwan" ] ; then
-   echo "文件已存在：hxwan_cli，跳过下载。"  
-else
- echo "文件不存在，开始下载..."
-curl -o "/tmp/hxsdwan" --connect-timeout 2 --retry 3 $hxwan_localadd
-chmod 777 /tmp/hxsdwan
-fi
-
 user_agent='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
 github_proxys="$(nvram get github_proxy)"
 [ -z "$github_proxys" ] && github_proxys=" "
@@ -59,7 +51,13 @@ fi
 }
 
 start_hxwan() {
-
+if [ -f "/tmp/hxsdwan" ] ; then
+   echo "文件已存在：hxsdwan，跳过下载。"  
+else
+ echo "文件不存在，开始下载..."
+curl -o "/tmp/hxsdwan" --connect-timeout 5 --retry 3 $hxwan_localadd
+chmod 777 /tmp/hxsdwan
+fi
 	[ "$hxwan_enable" = "0" ] && exit 1
 	logger -t "【HX客户端】" "正在启动hx-cli"
 CMD="/tmp/hxsdwan -n $hxwan_token -s $hxwan_serverw --tun-name hx2_tun"
