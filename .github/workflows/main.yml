@@ -78,7 +78,7 @@ jobs:
         echo "CONFIG_FIRMWARE_INCLUDE_AFKEY=y" >> .config #aliddns
         echo "CONFIG_FIRMWARE_INCLUDE_HXCLI=y" >> .config #wirguard
         echo "CONFIG_FIRMWARE_INCLUDE_NTWON=y" >> .config #gecoac
-        echo "CONFIG_FIRMWARE_INCLUDE_N2V6=n" >> .config #smartdns
+        echo "CONFIG_FIRMWARE_INCLUDE_N2V6=y" >> .config #smartdns
         echo "CONFIG_FIRMWARE_INCLUDE_NELINK=n" >> .config #smartdns
         echo "CONFIG_FIRMWARE_INCLUDE_HXSDWAN=y" >> .config #ttyd
         echo "CONFIG_FIRMWARE_INCLUDE_VNTS=n" >> .config #iperf3
