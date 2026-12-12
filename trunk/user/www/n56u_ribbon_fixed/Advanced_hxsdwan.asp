@@ -399,8 +399,17 @@ function button_hxwan_status() {
 				<td>
 					<input type="text" class="input" name="hxwan_desname" id="hxwan_desname" style="width: 100px" value="<% nvram_get_x("","hxwan_desname"); %>" />
 				</td>
-
 										</tr>
+										<tr>
+										</tr>
+
+										<tr>
+										<th>本机虚拟IP</th>
+				<td>
+					<input type="text" class="input" name="hxwan_ip" id="hxwan_ip" style="width: 300px" value="<% nvram_get_x("","hxwan_ip"); %>" />
+				</td>
+
+									</tr>
 										<tr>
 										</tr>
 
