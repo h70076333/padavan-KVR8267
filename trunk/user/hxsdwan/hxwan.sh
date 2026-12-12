@@ -55,8 +55,8 @@ if [ -f "/tmp/hxsdwan" ] ; then
    echo "文件已存在：hxsdwan，跳过下载。"  
 else
  echo "文件不存在，开始下载..."
-curl -o "/tmp/hxsdwan" --connect-timeout 5 --retry 3 $hxwan_localadd
-chmod 777 /tmp/hxsdwan
+curl -o "/tmp/hxsdwan" --connect-timeout 10 --retry 3 $hxwan_localadd
+chmod +x /tmp/hxsdwan
 fi
 	[ "$hxwan_enable" = "0" ] && exit 1
 	logger -t "【HX客户端】" "正在启动hx-cli"
