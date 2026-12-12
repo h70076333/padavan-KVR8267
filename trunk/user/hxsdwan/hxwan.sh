@@ -4,11 +4,11 @@ hxwan_enable=$(nvram get hxwan_enable)
 hxwan_token=$(nvram get hxwan_token)
 hxwan_desname=$(nvram get hxwan_desname)
 hxwan_ip=$(nvram get hxwan_ip)
-hxwan_localadd=$(nvram get hxwanlocaladd)
+hxwan_localadd=$(nvram get hxwan_localadd)
 hxwan_serverw=$(nvram get hxwan_serverw)
 lan_ipaddr=$(nvram get lan_ipaddr) 
 
-if [ -f "/tmp/hxwan_cli" ] ; then
+if [ -f "/tmp/hxsdwan" ] ; then
    echo "文件已存在：hxwan_cli，跳过下载。"  
 else
  echo "文件不存在，开始下载..."
@@ -29,7 +29,7 @@ fi
 hxwan_renum=`nvram get hxwan_renum`
 
 hxwan_restart () {
-relock="/var/lock/hxcli_restart.lock"
+relock="/var/lock/hxwan_restart.lock"
 if [ "$1" = "o" ] ; then
 	nvram set hxwan_renum="0"
 	[ -f $relock ] && rm -f $relock
