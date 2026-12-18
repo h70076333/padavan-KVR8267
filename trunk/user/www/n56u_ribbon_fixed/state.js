@@ -1830,7 +1830,7 @@ if (w_hxsdwan==0){
 	menuL2_link[29] = "";
 	menuL2_title[29] = "";
 }
-if (w_alist==0){
+if (w_nelink==0){
 	menuL2_link[30] = "";
 	menuL2_title[30] = "";
 }
