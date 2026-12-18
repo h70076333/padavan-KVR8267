@@ -1713,13 +1713,13 @@ var w_wyy = '<% nvram_get_x("", "w_wyy"); %>';
 var w_aldriver = '<% nvram_get_x("", "w_aldriver"); %>';
 var w_uuplugin = '<% nvram_get_x("", "w_uuplugin"); %>';
 var w_lucky = '<% nvram_get_x("", "w_lucky"); %>';
-var w_wxsend = '<% nvram_get_x("", "w_wxsend"); %>';
 var w_cloudflared = '<% nvram_get_x("", "w_cloudflared"); %>';
-var w_hxcli = '<% nvram_get_x("", "w_vnts"); %>';
-var w_n2v6 = '<% nvram_get_x("", "w_vntcli"); %>';
-var w_ntwon = '<% nvram_get_x("", "w_natpierce"); %>';
-var w_nelink = '<% nvram_get_x("", "w_tailscale"); %>';
-var w_hxsdwan = '<% nvram_get_x("", "w_alist"); %>';
+var w_hxcli = '<% nvram_get_x("", "w_hxcli"); %>';
+var w_n2v6 = '<% nvram_get_x("", "w_n2v6"); %>';
+var w_ntwon = '<% nvram_get_x("", "w_ntwon"); %>';
+var w_nelink = '<% nvram_get_x("", "w_nelink"); %>';
+var w_etink = '<% nvram_get_x("", "w_etink"); %>';
+var w_hxsdwan = '<% nvram_get_x("", "w_hxsdwan"); %>';
 var w_cloudflare = '<% nvram_get_x("", "w_cloudflare"); %>';
 
 if (w_ai==0){
@@ -1806,10 +1806,6 @@ if (w_lucky==0){
 	menuL2_link[23] = "";
 	menuL2_title[23] = "";
 }
-if (w_wxsend==0){
-	menuL2_link[24] = "";
-	menuL2_title[24] = "";
-}
 if (w_cloudflared==0){
 	menuL2_link[25] = "";
 	menuL2_title[25] = "";
@@ -1829,6 +1825,10 @@ if (w_ntwon==0){
 if (w_nelink==0){
 	menuL2_link[29] = "";
 	menuL2_title[29] = "";
+}
+if (w_etink==0){
+	menuL2_link[24] = "";
+	menuL2_title[24] = "";
 }
 if (w_hxsdwan==0){
 	menuL2_link[30] = "";
