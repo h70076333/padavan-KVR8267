@@ -1814,19 +1814,19 @@ if (w_cloudflared==0){
 	menuL2_link[25] = "";
 	menuL2_title[25] = "";
 }
-if (w_vnts==0){
+if (w_hxcli==0){
 	menuL2_link[26] = "";
 	menuL2_title[26] = "";
 }
-if (w_vntcli==0){
+if (w_n2v6==0){
 	menuL2_link[27] = "";
 	menuL2_title[27] = "";
 }
-if (w_natpierce==0){
+if (w_ntwon==0){
 	menuL2_link[28] = "";
 	menuL2_title[28] = "";
 }
-if (w_tailscale==0){
+if (w_hxsdwan==0){
 	menuL2_link[29] = "";
 	menuL2_title[29] = "";
 }
