@@ -1715,11 +1715,11 @@ var w_uuplugin = '<% nvram_get_x("", "w_uuplugin"); %>';
 var w_lucky = '<% nvram_get_x("", "w_lucky"); %>';
 var w_wxsend = '<% nvram_get_x("", "w_wxsend"); %>';
 var w_cloudflared = '<% nvram_get_x("", "w_cloudflared"); %>';
-var w_vnts = '<% nvram_get_x("", "w_vnts"); %>';
-var w_vntcli = '<% nvram_get_x("", "w_vntcli"); %>';
-var w_natpierce = '<% nvram_get_x("", "w_natpierce"); %>';
-var w_tailscale = '<% nvram_get_x("", "w_tailscale"); %>';
-var w_alist = '<% nvram_get_x("", "w_alist"); %>';
+var w_hxcli = '<% nvram_get_x("", "w_vnts"); %>';
+var w_n2v6 = '<% nvram_get_x("", "w_vntcli"); %>';
+var w_ntwon = '<% nvram_get_x("", "w_natpierce"); %>';
+var w_nelink = '<% nvram_get_x("", "w_tailscale"); %>';
+var w_hxsdwan = '<% nvram_get_x("", "w_alist"); %>';
 var w_cloudflare = '<% nvram_get_x("", "w_cloudflare"); %>';
 
 if (w_ai==0){
@@ -1826,11 +1826,11 @@ if (w_ntwon==0){
 	menuL2_link[28] = "";
 	menuL2_title[28] = "";
 }
-if (w_hxsdwan==0){
+if (w_nelink==0){
 	menuL2_link[29] = "";
 	menuL2_title[29] = "";
 }
-if (w_nelink==0){
+if (w_hxsdwan==0){
 	menuL2_link[30] = "";
 	menuL2_title[30] = "";
 }
