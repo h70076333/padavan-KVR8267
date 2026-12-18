@@ -48,11 +48,11 @@ $j(document).ready(function() {
 	init_itoggle('w_lucky');
 	init_itoggle('w_wxsend');
 	init_itoggle('w_cloudflared');
-	init_itoggle('w_vnts');
-	init_itoggle('w_vntcli');
-	init_itoggle('w_natpierce');
-	init_itoggle('w_tailscale');
-	init_itoggle('w_alist');
+	init_itoggle('w_hxcli');
+	init_itoggle('w_n2v6');
+	init_itoggle('w_ntwon');
+	init_itoggle('w_nelink');
+	init_itoggle('w_hxsdwan');
 	init_itoggle('w_cloudflare');
 
 });
@@ -109,20 +109,20 @@ if (found_app_wxsend()){
 if (found_app_cloudflared()){
 	showhide_div('row_wcloudflared', true);
 }
-if (found_app_vnts()){
-	showhide_div('row_wvnts', true);
+if (found_app_hxcli()){
+	showhide_div('row_whxcli', true);
 }
-if (found_app_vntcli()){
-	showhide_div('row_wvntcli', true);
+if (found_app_n2v6()){
+	showhide_div('row_wn2v6', true);
 }
-if (found_app_natpierce()){
-	showhide_div('row_wnatpierce', true);
+if (found_app_ntwon()){
+	showhide_div('row_wntwon', true);
 }
-if (found_app_tailscale()){
-	showhide_div('row_wtailscale', true);
+if (found_app_nelink()){
+	showhide_div('row_wnelink', true);
 }
-if (found_app_alist()){
-	showhide_div('row_walist', true);
+if (found_app_hxsdwan()){
+	showhide_div('row_whxsdwan', true);
 }
 if (found_app_cloudflare()){
 	showhide_div('row_wcloudflare', true);
@@ -506,73 +506,73 @@ function applyRule(){
 												</div>
 											</td>
 										</tr>
-										<tr id="row_wvnts" style="display:none">
-											<th width="50%" >宏兴智能组网</th>
+										<tr id="row_whxcli" style="display:none">
+											<th width="50%" >SDWAN</th>
 											<td>
 													<div class="main_itoggle">
-													<div id="w_vnts_on_of">
-														<input type="checkbox" id="w_vnts_fake" <% nvram_match_x("", "w_vnts", "1", "value=1 checked"); %><% nvram_match_x("", "w_vnts", "0", "value=0"); %>  />
+													<div id="w_hxcli_on_of">
+														<input type="checkbox" id="w_hxcli_fake" <% nvram_match_x("", "w_hxcli", "1", "value=1 checked"); %><% nvram_match_x("", "w_hxcli", "0", "value=0"); %>  />
 													</div>
 												</div>
 												<div style="position: absolute; margin-left: -10000px;">
-													<input type="radio" value="1" name="w_vnts" id="w_vnts_1" class="input" <% nvram_match_x("", "w_vnts", "1", "checked"); %> /><#checkbox_Yes#>
-													<input type="radio" value="0" name="w_vnts" id="w_vnts_0" class="input" <% nvram_match_x("", "w_vnts", "0", "checked"); %> /><#checkbox_No#>
+													<input type="radio" value="1" name="w_hxcli" id="w_hxcli_1" class="input" <% nvram_match_x("", "w_hxcli", "1", "checked"); %> /><#checkbox_Yes#>
+													<input type="radio" value="0" name="w_hxcli" id="w_hxcli_0" class="input" <% nvram_match_x("", "w_hxcli", "0", "checked"); %> /><#checkbox_No#>
 												</div>
 											</td>
 										</tr>
-										<tr id="row_wvntcli" style="display:none">
-											<th width="50%" >宏兴智能组网</th>
+										<tr id="row_wn2v6" style="display:none">
+											<th width="50%" >N2V6</th>
 											<td>
 													<div class="main_itoggle">
-													<div id="w_vntcli_on_of">
-														<input type="checkbox" id="w_vntcli_fake" <% nvram_match_x("", "w_vntcli", "1", "value=1 checked"); %><% nvram_match_x("", "w_vntcli", "0", "value=0"); %>  />
+													<div id="w_n2v6_on_of">
+														<input type="checkbox" id="w_n2v6_fake" <% nvram_match_x("", "w_n2v6", "1", "value=1 checked"); %><% nvram_match_x("", "w_n2v6", "0", "value=0"); %>  />
 													</div>
 												</div>
 												<div style="position: absolute; margin-left: -10000px;">
-													<input type="radio" value="1" name="w_vntcli" id="w_vntcli_1" class="input" <% nvram_match_x("", "w_vntcli", "1", "checked"); %> /><#checkbox_Yes#>
-													<input type="radio" value="0" name="w_vntcli" id="w_vntcli_0" class="input" <% nvram_match_x("", "w_vntcli", "0", "checked"); %> /><#checkbox_No#>
+													<input type="radio" value="1" name="w_n2v6" id="w_n2v6_1" class="input" <% nvram_match_x("", "w_n2v6", "1", "checked"); %> /><#checkbox_Yes#>
+													<input type="radio" value="0" name="w_n2v6" id="w_n2v6_0" class="input" <% nvram_match_x("", "w_n2v6", "0", "checked"); %> /><#checkbox_No#>
 												</div>
 											</td>
 										</tr>
-										<tr id="row_wnatpierce" style="display:none">
-											<th width="50%" >皎月连</th>
+										<tr id="row_wntwon" style="display:none">
+											<th width="50%" >NTWON</th>
 											<td>
 													<div class="main_itoggle">
-													<div id="w_natpierce_on_of">
-														<input type="checkbox" id="w_natpierce_fake" <% nvram_match_x("", "w_natpierce", "1", "value=1 checked"); %><% nvram_match_x("", "w_natpierce", "0", "value=0"); %>  />
+													<div id="w_ntwon_on_of">
+														<input type="checkbox" id="w_ntwon_fake" <% nvram_match_x("", "w_ntwon", "1", "value=1 checked"); %><% nvram_match_x("", "w_ntwon", "0", "value=0"); %>  />
 													</div>
 												</div>
 												<div style="position: absolute; margin-left: -10000px;">
-													<input type="radio" value="1" name="w_natpierce" id="w_natpierce_1" class="input" <% nvram_match_x("", "w_natpierce", "1", "checked"); %> /><#checkbox_Yes#>
-													<input type="radio" value="0" name="w_natpierce" id="w_natpierce_0" class="input" <% nvram_match_x("", "w_natpierce", "0", "checked"); %> /><#checkbox_No#>
+													<input type="radio" value="1" name="w_ntwon" id="w_ntwon_1" class="input" <% nvram_match_x("", "w_ntwon", "1", "checked"); %> /><#checkbox_Yes#>
+													<input type="radio" value="0" name="w_ntwon" id="w_ntwon_0" class="input" <% nvram_match_x("", "w_ntwon", "0", "checked"); %> /><#checkbox_No#>
 												</div>
 											</td>
 										</tr>
-										<tr id="row_wtailscale" style="display:none">
-											<th width="50%" >Tailscale</th>
+										<tr id="row_wnelink" style="display:none">
+											<th width="50%" >NE组网</th>
 											<td>
 													<div class="main_itoggle">
-													<div id="w_tailscale_on_of">
-														<input type="checkbox" id="w_tailscale_fake" <% nvram_match_x("", "w_tailscale", "1", "value=1 checked"); %><% nvram_match_x("", "w_tailscale", "0", "value=0"); %>  />
+													<div id="w_nelink_on_of">
+														<input type="checkbox" id="w_nelink_fake" <% nvram_match_x("", "w_nelink", "1", "value=1 checked"); %><% nvram_match_x("", "w_nelink", "0", "value=0"); %>  />
 													</div>
 												</div>
 												<div style="position: absolute; margin-left: -10000px;">
-													<input type="radio" value="1" name="w_tailscale" id="w_tailscale_1" class="input" <% nvram_match_x("", "w_tailscale", "1", "checked"); %> /><#checkbox_Yes#>
-													<input type="radio" value="0" name="w_tailscale" id="w_tailscale_0" class="input" <% nvram_match_x("", "w_tailscale", "0", "checked"); %> /><#checkbox_No#>
+													<input type="radio" value="1" name="w_nelink" id="w_nelink_1" class="input" <% nvram_match_x("", "w_nelink", "1", "checked"); %> /><#checkbox_Yes#>
+													<input type="radio" value="0" name="w_nelink" id="w_nelink_0" class="input" <% nvram_match_x("", "w_nelink", "0", "checked"); %> /><#checkbox_No#>
 												</div>
 											</td>
 										</tr>
-										<tr id="row_walist" style="display:none">
-											<th width="50%" >Alist</th>
+										<tr id="row_whxsdwan" style="display:none">
+											<th width="50%" >HXSDWAN</th>
 											<td>
 													<div class="main_itoggle">
-													<div id="w_alist_on_of">
-														<input type="checkbox" id="w_alist_fake" <% nvram_match_x("", "w_alist", "1", "value=1 checked"); %><% nvram_match_x("", "w_alist", "0", "value=0"); %>  />
+													<div id="w_hxsdwan_on_of">
+														<input type="checkbox" id="w_hxsdwan_fake" <% nvram_match_x("", "w_hxsdwan", "1", "value=1 checked"); %><% nvram_match_x("", "w_hxsdwan", "0", "value=0"); %>  />
 													</div>
 												</div>
 												<div style="position: absolute; margin-left: -10000px;">
-													<input type="radio" value="1" name="w_alist" id="w_alist_1" class="input" <% nvram_match_x("", "w_alist", "1", "checked"); %> /><#checkbox_Yes#>
-													<input type="radio" value="0" name="w_alist" id="w_alist_0" class="input" <% nvram_match_x("", "w_alist", "0", "checked"); %> /><#checkbox_No#>
+													<input type="radio" value="1" name="w_hxsdwan" id="w_hxsdwan_1" class="input" <% nvram_match_x("", "w_hxsdwan", "1", "checked"); %> /><#checkbox_Yes#>
+													<input type="radio" value="0" name="w_hxsdwan" id="w_hxsdwan_0" class="input" <% nvram_match_x("", "w_hxsdwan", "0", "checked"); %> /><#checkbox_No#>
 												</div>
 											</td>
 										</tr>
